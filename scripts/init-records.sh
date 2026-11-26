@@ -24,6 +24,12 @@ copy_once templates/todo.md            "$R/todo.md"
 copy_once templates/meetings-state.md  "$R/_system/state/meetings.md"
 copy_once templates/glossary.md        "$R/_system/state/glossary.md"
 copy_once templates/tracker-queue.md   "$R/_system/queue/tracker-pending.md"
+# 리서치(/research): 엔진은 main 에 있고, 출처·독자·우선순위는 브랜치에서 채운다(guides/research.md §처음 설정).
+mkdir -p "$R/research/reports"
+copy_once templates/research/sources.json   "$R/research/sources.json"
+copy_once templates/research/profile.md     "$R/research/profile.md"
+copy_once templates/research/priorities.md  "$R/research/priorities.md"
+copy_once templates/research/report.md      "$R/research/_template.md"
 [ -e "$R/_system/state/holidays.txt" ] || { printf '# 자동 실행을 건너뛸 날짜. 한 줄에 YYYY-MM-DD 하나, 뒤에 공백을 두고 설명을 적을 수 있다.\n' > "$R/_system/state/holidays.txt"; echo "생성: $R/_system/state/holidays.txt"; }
 [ -e "$R/_system/state/runs.tsv" ] || { : > "$R/_system/state/runs.tsv"; echo "생성: $R/_system/state/runs.tsv"; }
 

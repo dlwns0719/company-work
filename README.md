@@ -27,6 +27,7 @@ company-work/
 | `/weekly-report` | 주 1회 | `records/weekly/YYYY/YYYY-Www.md` |
 | `/project-note` | 문서가 쌓일 때 | `records/projects/<slug>/` 목차 |
 | `/ops-check` | 자동 실행이 의심될 때 | 빠진 날·실패·반복 경고 보고 |
+| `/research` | 평일 자동 (브랜치에서 출처·독자·우선순위를 채운 뒤) | `records/research/reports/<날짜>.md` |
 
 ## 2. 두 PC 의 역할
 
