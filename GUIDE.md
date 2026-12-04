@@ -35,6 +35,7 @@ scope: project
 | `/agent-arch <모드> [대상]` | **에이전트 아키텍처 하네스** — LLM 에이전트 플랫폼에 새 에이전트를 뼈대에 맞춰 얹는 지침. `design`(설계)·`scaffold`(골격)·`review`(7원칙 점검) 3모드. 계약우선·얇은agent/무거운domain·단방향의존·라우터가 횡단관심사·결정론우선·포트&어댑터·조합확장. 파일 변경은 승인 후 | `guides/agent-arch.md` |
 | `/aidlc-apply [레포경로] [태그]` | **AI-DLC v2 하네스 설치** — AWS Labs 의 [aidlc-workflows](https://github.com/awslabs/aidlc-workflows) v2 를 대상 레포에 깐다. 최신 git 태그로 고정하고, 항상 새 브랜치를 만든다. 커스터마이징은 **삭제만** — 배포본 `settings.json` 에서 AWS Bedrock 강제(`env`·`model`·`effortLevel`)와 `Bash` 전체 허용만 지운다. 훅은 추적되는 `settings.json` 에 둬 브랜치 전환만으로 켜고 꺼지게 한다. 기존 훅·`CLAUDE.md` 는 보존·덧붙인다. bun 필요(비대화형 셸 PATH 까지 검사). 설치 후 `aidlc-start.md` 를 남긴다 | `guides/aidlc-apply.md` |
 | `/code-anatomy <경로> [옵션]` | **코드 동작명세 생성** — 임의 코드/레포를 분석 레벨(시스템→컴포넌트→모듈→책임→함수→자료구조)로 나누고, 책임마다 6칸 동작명세(책임·자료구조·소유수명·동작정책·트리거·엣지)와 구조·흐름 다이어그램(mermaid)을 근거 `path:line` 기반으로 채운 문서를 만든다. 코드가 크면 서브에이전트 병렬 분석(결과 요약 없이 편입). 재현성·사실기반. 문서 저장은 승인 후 | `guides/code-anatomy.md` |
+| `/session-sync [scan\|apply\|verify\|restore\|exclude\|add-source] [옵션]` | **세션 목록 동기화** — 다른 Claude 계정이나 다른 CLI(Copilot, Codex 등)에서 쓴 세션을 지금 Claude 데스크톱 앱 계정의 세션 목록에 맞춘다. 같은 대화는 갱신, 새 대화는 추가. 판정·변환·백업·되돌리기는 고정 엔진(`scripts/session-sync/session_sync.py`, Python 표준 라이브러리만)이 하고, 엔진이 모르는 CLI 는 중립 형식(JSON)으로 붙인다. 미리보기 → 확인 → 백업 → 반영 → 검증. 반영과 앱 종료는 확인 후 | `guides/session-sync.md` |
 | `/collab-playbook [모드] [대상]` | **타팀 협업 지침** — 인프라·아키·보안·기획 등 타팀과 협업할 때. `doc`(공유 문서 작성·검토: 내 반복 문제 P1~P7 사전 차단, `[우리 결정]/[인프라 재량]/[합의 필요]` 표기, 공유 전 검증) · `meeting`(회의록 분석 7절 — 상대 요구·경계선 발언·유형 판정 + **내 쪽 문제**와 **사용자 우려의 과잉/과소 판정** 필수) · `respond`(프로파일 기반 대응) · `profile`(새 인물 추가, 실명 대신 역할+식별자). 슬래시 없이도 타팀 공유 문서·타팀 미팅이 언급되면 적용. 기준·프로파일 갱신은 승인 후 | `guides/collab-playbook.md` |
 
 ### 하루 흐름
@@ -58,6 +59,7 @@ scope: project
 | `scripts/run/windows/` | 실행기 — 수집을 마친 뒤 Claude 를 띄워 브리핑·일지를 쓴다 (Windows 작업 스케줄러). `scripts/run/work-auto.sh` 는 Windows 없이 Linux 만 쓸 때의 대안 | main |
 | `scripts/collect/windows/` | 수집기 — Outlook·Teams·전사·녹음·채팅을 `records/` 에 넣는다. AI 를 부르지 않는다. 실행기가 부른다 | main |
 | `scripts/hooks/` | 보호 훅 — main 에 기록이 섞이거나 회사 브랜치가 밖으로 나가는 것을 막는다 | main |
+| `scripts/session-sync/` | 세션 목록 동기화 엔진(`session_sync.py`)과 자가 시험(`selftest.py`). `windows/` 는 앱이 꺼진 뒤 반영하는 보조 스크립트. `/session-sync` 가 쓴다 | main |
 | `career/` | 커리어 패스 기준 문서 (`career-path.md`) — `/career-fit` 채점 루브릭. 직접 편집 가능 |
 | `comm-train/` | 커뮤니케이션 훈련 기준 문서 (`curriculum.md`) + 진행 로그 (`progress-log.md`) — `/comm-train` 이 사용. 로그는 스킬이 갱신 |
 | `work-style/` | 업무·사고 성향 진단 저장소 — 재실행용 프롬프트·절차는 `work-style/prompt.md`, 회차별 진단은 `YYYY-MM-DD.md` 로 누적. 대화 로그 전체 + 디스크 물증을 근거로 분기 1회 권장 |
